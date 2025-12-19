@@ -1,22 +1,10 @@
 import express from "express";
-import Joi from "joi";
 import { AuthController } from "../controllers/auth.controller.js";
 import { validateRequest } from "../../infrastructure/middleware/validation.js";
+import { registerSchema, loginSchema } from "../validators/auth.validator.js";
 
 const router = express.Router();
 const authController = new AuthController();
-
-// Validation schemas
-const registerSchema = Joi.object({
-  username: Joi.string().min(3).max(30).required(),
-  email: Joi.string().email().required(),
-  password: Joi.string().min(6).required(),
-});
-
-const loginSchema = Joi.object({
-  email: Joi.string().email().required(),
-  password: Joi.string().required(),
-});
 
 // Routes
 router.post(
