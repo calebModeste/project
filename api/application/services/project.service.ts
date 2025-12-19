@@ -209,4 +209,26 @@ export class ProjectService {
       };
     }
   }
+
+  async getProjectTasks(projectId: string): Promise<ProjectResponse> {
+    try {
+      const { Task } = await import("../../domain/models/Task.js");
+
+      const tasks = await Task.find({ project: projectId })
+        .populate("assignee", "username email")
+        .populate("project", "name color")
+        .sort({ createdAt: -1 });
+
+      return {
+        success: true,
+        data: tasks,
+      };
+    } catch (error) {
+      console.error("Get project tasks error:", error);
+      return {
+        success: false,
+        error: "Failed to fetch project tasks",
+      };
+    }
+  }
 }

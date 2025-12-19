@@ -63,6 +63,32 @@ export class ProjectController {
     }
   }
 
+  async getProjectTasks(req: AuthRequest, res: Response, next: NextFunction) {
+    try {
+      const projectResult = await projectService.getProjectById(req.params.id);
+
+      if (!projectResult.success) {
+        return res.status(404).json(projectResult);
+      }
+
+      const project = projectResult.data;
+      const hasAccess =
+        project.owner._id.toString() === req.user._id.toString() ||
+        project.members.some(
+          (member: any) => member._id.toString() === req.user._id.toString()
+        );
+
+      if (!hasAccess) {
+        return res.status(403).json({ error: "Access denied" });
+      }
+
+      const result = await projectService.getProjectTasks(req.params.id);
+      res.status(200).json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
   async updateProject(req: AuthRequest, res: Response, next: NextFunction) {
     try {
       const projectResult = await projectService.getProjectById(req.params.id);

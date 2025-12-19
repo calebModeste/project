@@ -39,6 +39,11 @@ router.delete(
   authenticateToken,
   projectController.deleteProject.bind(projectController)
 );
+router.get(
+  "/:id/tasks",
+  authenticateToken,
+  projectController.getProjectTasks.bind(projectController)
+);
 router.post(
   "/:id/members",
   authenticateToken,

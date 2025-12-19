@@ -23,6 +23,11 @@ router.get(
   taskController.getTasks.bind(taskController)
 );
 router.get(
+  "/project/:projectId",
+  authenticateToken,
+  taskController.getTasksByProject.bind(taskController)
+);
+router.get(
   "/:id",
   authenticateToken,
   taskController.getTaskById.bind(taskController)

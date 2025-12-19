@@ -23,6 +23,27 @@ export class TaskController {
     try {
       const filters =
         req.user.role === "admin" ? {} : { assignee: req.user._id };
+
+      if (req.query.projectId) {
+        filters.project = req.query.projectId;
+      }
+
+      const result = await taskService.getTasks(filters);
+
+      res.status(200).json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async getTasksByProject(req: AuthRequest, res: Response, next: NextFunction) {
+    try {
+      const filters = { project: req.params.projectId };
+
+      if (req.user.role !== "admin") {
+        filters.assignee = req.user._id;
+      }
+
       const result = await taskService.getTasks(filters);
 
       res.status(200).json(result);
